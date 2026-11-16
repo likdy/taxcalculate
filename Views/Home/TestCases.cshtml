@@ -1,0 +1,139 @@
+@{
+    ViewData["Title"] = "ករណីធ្វើតេស្តគំរូ - Sample Test Cases";
+    var testResults = ViewBag.TestResults as IEnumerable<dynamic>;
+}
+
+<div class="container my-4">
+    <!-- Breadcrumb & Header -->
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a asp-action="Index" class="text-success text-decoration-none">ម៉ាស៊ីនគណនា</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">ករណីធ្វើតេស្តគំរូ (Verification Test Cases)</li>
+                </ol>
+            </nav>
+            <h3 class="fw-bold text-success-dark mb-0">
+                <i class="fa-solid fa-vial-circle-check text-success me-2"></i>
+                <span data-km="ករណីធ្វើតេស្តផ្ទៀងផ្ទាត់ការគណនាពន្ធលើប្រាក់បៀវត្ស" data-en="Tax Calculation Verification Test Cases">ករណីធ្វើតេស្តផ្ទៀងផ្ទាត់ការគណនាពន្ធលើប្រាក់បៀវត្ស</span>
+            </h3>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-success rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-1"></i> <span data-km="ត្រឡប់ទៅម៉ាស៊ីនគណនា" data-en="Back to Calculator">ត្រឡប់ទៅម៉ាស៊ីនគណនា</span>
+        </a>
+    </div>
+
+    <!-- Official Law Formula Info Box -->
+    <div class="alert alert-success border-success-subtle rounded-4 p-4 mb-4 shadow-xs">
+        <h5 class="fw-bold text-success-dark d-flex align-items-center gap-2">
+            <i class="fa-solid fa-scale-balanced fs-5"></i>
+            រូបមន្តគណនាពន្ធតាមច្បាប់សារពើពន្ធកម្ពុជា (Progressive Tax on Salary Formula)
+        </h5>
+        <div class="row g-3 mt-1 small">
+            <div class="col-md-6">
+                <ul class="mb-0 ps-3">
+                    <li><strong>កម្រិត ១ (០ – ១,៥០០,០០០៛) :</strong> ០% = ០៛</li>
+                    <li><strong>កម្រិត ២ (១,៥០០,០០១ – ២,០០០,០០០៛) :</strong> ៥% (ទំហំ ៥០០,០០០៛ x ៥% = ២៥,០០០៛)</li>
+                    <li><strong>កម្រិត ៣ (២,០០០,០០១ – ៨,៥០០,០០០៛) :</strong> ១០% (ទំហំ ៦,៥០០,០០០៛ x ១០% = ៦៥០,០០០៛)</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul class="mb-0 ps-3">
+                    <li><strong>កម្រិត ៤ (៨,៥០០,០០១ – ១២,៥០០,០០០៛) :</strong> ១៥% (ទំហំ ៤,០០០,០០០៛ x ១៥% = ៦០០,០០០៛)</li>
+                    <li><strong>កម្រិត ៥ (លើសពី ១២,៥០០,០០០៛) :</strong> ២០% លើចំណែកដែលលើស</li>
+                    <li><strong>ការកាត់បន្ថយបន្ទុក (Dependent Relief) :</strong> ១៥០,០០០៛/ម្នាក់ សម្រាប់កូន ឬ សហព័ទ្ធគ្មានចំណូល</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Cases Cards Grid -->
+    <div class="row g-4">
+        @if (testResults != null)
+        {
+            foreach (var test in testResults)
+            {
+                var req = test.Request as TaxCalculate.Models.TaxCalculationRequest;
+                var res = test.Result as TaxCalculate.Models.TaxCalculationResult;
+                if (req == null || res == null) continue;
+
+                <div class="col-lg-6">
+                    <div class="card custom-app-card h-100 p-4 shadow-sm border-0">
+                        <div class="d-flex align-items-start justify-content-between mb-2">
+                            <h5 class="fw-bold text-success-dark mb-0">@test.Name</h5>
+                            <span class="badge @(res.MonthlyTaxKHR > 0 ? "bg-danger" : "bg-success") rounded-pill px-3 py-2">
+                                @(res.MonthlyTaxKHR > 0 ? $"ពន្ធ: {res.MonthlyTaxKHR:N0} ៛" : "ពន្ធ 0 ៛ (Free)")
+                            </span>
+                        </div>
+                        <p class="text-muted small mb-3">@test.Description</p>
+
+                        <!-- Input Parameters badge list -->
+                        <div class="bg-light p-3 rounded-3 mb-3 small">
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <span class="text-muted">រូបិយប័ណ្ណបញ្ចូល:</span> 
+                                    <strong class="text-dark">@req.Currency</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">ប្រាក់បៀវត្សបញ្ចូល:</span> 
+                                    <strong class="text-dark">@(req.Currency == "USD" ? $"${req.BasicSalary:N2}" : $"{req.BasicSalary:N0} ៛")</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">អត្រាប្តូរប្រាក់:</span> 
+                                    <strong class="text-dark">@req.ExchangeRate:N0 ៛</strong>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted">បន្ទុកគ្រួសារ:</span> 
+                                    <strong class="text-dark">@req.DependentsCount នាក់</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calculation Output Table -->
+                        <table class="table table-sm table-bordered mb-3 small">
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted">ប្រាក់បៀវត្សសរុប (Gross)</td>
+                                    <td class="text-end font-monospace fw-bold">@res.GrossSalaryKHR.ToString("N0") ៛</td>
+                                    <td class="text-end font-monospace text-muted">$@res.GrossSalaryUSD.ToString("N2")</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted">ប្រាក់បៀវត្សជាប់ពន្ធ (Taxable)</td>
+                                    <td class="text-end font-monospace text-primary fw-bold">@res.TaxableSalaryKHR.ToString("N0") ៛</td>
+                                    <td class="text-end font-monospace text-primary">$@res.TaxableSalaryUSD.ToString("N2")</td>
+                                </tr>
+                                <tr class="table-danger">
+                                    <td class="fw-bold text-danger">ពន្ធលើប្រាក់បៀវត្ស (Tax)</td>
+                                    <td class="text-end font-monospace text-danger fw-bold fs-6">@res.MonthlyTaxKHR.ToString("N0") ៛</td>
+                                    <td class="text-end font-monospace text-danger fw-bold fs-6">$@res.MonthlyTaxUSD.ToString("N2")</td>
+                                </tr>
+                                <tr class="table-success">
+                                    <td class="fw-bold text-success">ប្រាក់បៀវត្សសុទ្ធ (Net)</td>
+                                    <td class="text-end font-monospace text-success fw-bold">@res.NetSalaryKHR.ToString("N0") ៛</td>
+                                    <td class="text-end font-monospace text-success fw-bold">$@res.NetSalaryUSD.ToString("N2")</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-muted">អត្រាពន្ធជាក់ស្តែង (Effective Rate)</td>
+                                    <td colspan="2" class="text-end font-monospace fw-bold text-warning-emphasis">
+                                        @res.EffectiveTaxRate.ToString("F2")%
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Progressive Tiers touched -->
+                        <div class="mt-auto pt-2 border-top">
+                            <span class="small text-muted me-2">កម្រិតជាប់ពន្ធ:</span>
+                            @foreach (var b in res.BracketBreakdowns.Where(x => x.IsApplicable))
+                            {
+                                <span class="badge @(b.IsCurrentHighestTier ? "bg-success" : "bg-light text-success border") me-1">
+                                    Tier @b.TierNumber (@b.RatePercent%): @b.TaxAmountInBracketKHR.ToString("N0") ៛
+                                </span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

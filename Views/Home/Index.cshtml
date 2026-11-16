@@ -1,0 +1,489 @@
+@model TaxCalculate.Models.TaxCalculationRequest
+@{
+    ViewData["Title"] = "គណនាពន្ធលើប្រាក់បៀវត្ស";
+    var brackets = ViewBag.TaxBrackets as IReadOnlyList<TaxCalculate.Models.TaxBracketConfig>;
+}
+
+<div class="container my-3">
+    <!-- Row: Left column (Inputs & Reference Table) + Right column (Results Dashboard) -->
+    <div class="row g-4 justify-content-center">
+        
+        <!-- LEFT COLUMN: Calculation Input Card, Result Card & Tax Conditions Table (Faithful to Screenshot) -->
+        <div class="col-lg-6 col-md-10">
+            
+            <!-- 1. MAIN SALARY INPUT CARD (Screenshot Match) -->
+            <div class="card custom-app-card p-4 mb-4 shadow-sm">
+                
+                <!-- Card Header -->
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="card-title-header mb-0" data-km="បញ្ចូលព័ត៌មានលម្អិតអំពីប្រាក់បៀវត្ស" data-en="Enter Salary Details">
+                        <i class="fa-solid fa-file-invoice-dollar text-success me-2"></i>បញ្ចូលព័ត៌មានលម្អិតអំពីប្រាក់បៀវត្ស
+                    </h5>
+                    
+                    <!-- Currency Toggle (KHR / USD) -->
+                    <div class="btn-group btn-group-sm currency-btn-group shadow-xs" role="group">
+                        <button type="button" class="btn btn-outline-success active" id="btnCurrencyKHR" onclick="setCurrency('KHR')">
+                            ៛ KHR
+                        </button>
+                        <button type="button" class="btn btn-outline-success" id="btnCurrencyUSD" onclick="setCurrency('USD')">
+                            $ USD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden Currency field -->
+                <input type="hidden" id="currencyHiddenInput" value="KHR" />
+
+                <!-- Form Controls -->
+                <form id="taxCalculationForm" onsubmit="event.preventDefault(); calculateTax();">
+                    
+                    <!-- 1. Basic Monthly Salary (ប្រាក់បៀវត្សមូលដ្ឋាន *) -->
+                    <div class="pill-form-group">
+                        <label for="inputBasicSalary" class="pill-input-label">
+                            <span data-km="ប្រាក់បៀវត្សមូលដ្ឋាន *" data-en="Basic Monthly Salary *">ប្រាក់បៀវត្សមូលដ្ឋាន *</span>
+                        </label>
+                        <div class="pill-input-container" onclick="document.getElementById('inputBasicSalary').focus();">
+                            <input type="number" id="inputBasicSalary" class="pill-input-control" placeholder="1638000" value="1638000" min="0" step="any" required autofocus />
+                            <div class="pill-input-suffix-group">
+                                <span class="pill-unit-tag" id="salaryUnitBadge">រៀល</span>
+                                <span class="pill-icon-slot">
+                                    <i class="fa-solid fa-money-bill-wave"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Additional Benefits / Overtime (ប្រាក់ម៉ោងបន្ថែម / ប្រាក់បន្ថែម (ជម្រើស)) -->
+                    <div class="pill-form-group">
+                        <label for="inputAdditionalBenefits" class="pill-input-label">
+                            <span data-km="ប្រាក់ម៉ោងបន្ថែម (ជម្រើស)" data-en="Overtime / Benefits (Optional)">ប្រាក់ម៉ោងបន្ថែម (ជម្រើស)</span>
+                        </label>
+                        <div class="pill-input-container" onclick="document.getElementById('inputAdditionalBenefits').focus();">
+                            <input type="number" id="inputAdditionalBenefits" class="pill-input-control" placeholder="1644800" value="1644800" min="0" step="any" />
+                            <div class="pill-input-suffix-group">
+                                <span class="pill-unit-tag" id="benefitsUnitBadge">រៀល</span>
+                                <span class="pill-icon-slot">
+                                    <i class="fa-regular fa-clock"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Exchange Rate (អត្រាប្តូរប្រាក់ (រៀល/ដុល្លារ) *) -->
+                    <div class="pill-form-group">
+                        <label for="inputExchangeRate" class="pill-input-label">
+                            <span data-km="អត្រាប្តូរប្រាក់(រៀល/ដុល្លារ) *" data-en="Exchange Rate (KHR/USD) *">អត្រាប្តូរប្រាក់(រៀល/ដុល្លារ) *</span>
+                        </label>
+                        <div class="pill-input-container" onclick="document.getElementById('inputExchangeRate').focus();">
+                            <input type="number" id="inputExchangeRate" class="pill-input-control" value="4034" min="1" step="any" required />
+                            <div class="pill-input-suffix-group">
+                                <span class="pill-unit-tag" data-km="រៀល" data-en="KHR">រៀល</span>
+                                <span class="pill-icon-slot">
+                                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional Extra Fields: Dependents & Employee Name (Collapsible for Clean UX) -->
+                    <div class="accordion accordion-flush mb-3" id="extraOptionsAccordion">
+                        <div class="accordion-item bg-transparent border-0">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed px-3 py-2 text-success fw-semibold small bg-white rounded-pill border shadow-xs" type="button" data-bs-toggle="collapse" data-bs-target="#extraOptionsCollapse">
+                                    <i class="fa-solid fa-user-group me-2"></i>
+                                    <span data-km="បន្ទុកគ្រួសារ និង ឈ្មោះបុគ្គលិក (ជម្រើស)" data-en="Dependents & Employee Info (Optional)">
+                                        បន្ទុកគ្រួសារ និង ឈ្មោះបុគ្គលិក (ជម្រើស)
+                                    </span>
+                                </button>
+                            </h2>
+                            <div id="extraOptionsCollapse" class="accordion-collapse collapse pt-3">
+                                
+                                <!-- Dependents (កូន/សហព័ទ្ធ) -->
+                                <div class="pill-form-group">
+                                    <label for="inputDependents" class="pill-input-label">
+                                        <span data-km="ចំនួនបន្ទុកកូន/សហព័ទ្ធ (១៥០,០០០៛/នាក់)" data-en="Family Dependents (150,000 KHR / person)">ចំនួនបន្ទុកកូន/សហព័ទ្ធ (១៥០,០០០៛/នាក់)</span>
+                                    </label>
+                                    <div class="pill-input-container" onclick="document.getElementById('inputDependents').focus();">
+                                        <input type="number" id="inputDependents" class="pill-input-control" placeholder="0" min="0" max="20" value="0" />
+                                        <div class="pill-input-suffix-group">
+                                            <span class="pill-unit-tag" data-km="នាក់" data-en="prs">នាក់</span>
+                                            <span class="pill-icon-slot">
+                                                <i class="fa-solid fa-children"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Employee Name -->
+                                <div class="pill-form-group">
+                                    <label for="inputEmployeeName" class="pill-input-label">
+                                        <span data-km="ឈ្មោះបុគ្គលិក" data-en="Employee Name">ឈ្មោះបុគ្គលិក</span>
+                                    </label>
+                                    <div class="pill-input-container" onclick="document.getElementById('inputEmployeeName').focus();">
+                                        <input type="text" id="inputEmployeeName" class="pill-input-control" placeholder="ឧ. សុខ ចាន់ថុល" />
+                                        <div class="pill-input-suffix-group">
+                                            <span class="pill-icon-slot">
+                                                <i class="fa-solid fa-id-badge"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Exemption / Deduction -->
+                                <div class="pill-form-group mb-1">
+                                    <label for="inputCustomDeduction" class="pill-input-label">
+                                        <span data-km="ការកាត់បន្ថយបន្ថែមផ្សេងៗ" data-en="Custom Exemption / Deduction">ការកាត់បន្ថយបន្ថែមផ្សេងៗ</span>
+                                    </label>
+                                    <div class="pill-input-container" onclick="document.getElementById('inputCustomDeduction').focus();">
+                                        <input type="number" id="inputCustomDeduction" class="pill-input-control" placeholder="0" min="0" value="0" />
+                                        <div class="pill-input-suffix-group">
+                                            <span class="pill-unit-tag" id="deductionUnitBadge">រៀល</span>
+                                            <span class="pill-icon-slot">
+                                                <i class="fa-solid fa-tag"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons: Calculate (Green) & Reset (Red) (Exact Screenshot match) -->
+                    <div class="row g-3 pt-2">
+                        <div class="col-6">
+                            <button type="submit" id="btnCalculate" class="btn btn-calc-action rounded-pill w-100 shadow-sm">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span data-km="គណនា" data-en="Calculate">គណនា</span>
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button type="button" id="btnReset" class="btn btn-reset-action rounded-pill w-100 shadow-sm" onclick="resetForm()">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span data-km="លុប" data-en="Reset">លុប</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- 2. EXACT SCREENSHOT RESULT CARD (លទ្ធផលគណនាពន្ធបៀវត្ស) -->
+            <div id="screenshotResultCard" class="screenshot-result-card shadow-sm animate-fade-in">
+                <!-- Green Header Banner -->
+                <div class="screenshot-result-header" data-km="លទ្ធផលគណនាពន្ធបៀវត្ស" data-en="Tax on Salary Calculation Result">
+                    លទ្ធផលគណនាពន្ធបៀវត្ស
+                </div>
+
+                <!-- Card Body with Rows matching Screenshot -->
+                <div class="screenshot-result-body">
+                    <!-- Row 1: Basic Monthly Salary -->
+                    <div class="result-row">
+                        <span class="label" data-km="ប្រាក់បៀវត្សមូលដ្ឋាន" data-en="Basic Monthly Salary">ប្រាក់បៀវត្សមូលដ្ឋាន</span>
+                        <span class="value" id="scResBasicSalary">1,638,000 រៀល</span>
+                    </div>
+
+                    <!-- Row 2: Overtime / Additional Benefits -->
+                    <div class="result-row">
+                        <span class="label" data-km="ប្រាក់ម៉ោងបន្ថែម" data-en="Overtime / Benefits">ប្រាក់ម៉ោងបន្ថែម</span>
+                        <span class="value" id="scResOvertime">1,644,800 រៀល</span>
+                    </div>
+
+                    <div class="result-divider"></div>
+
+                    <!-- Row 3: Monthly Gross Received -->
+                    <div class="result-row row-total-gross">
+                        <span class="label" data-km="ប្រាក់បៀវត្សប្រចាំខែទទួលបាន" data-en="Total Monthly Salary Received">ប្រាក់បៀវត្សប្រចាំខែទទួលបាន</span>
+                        <span class="value" id="scResTotalGross">3,282,800 រៀល</span>
+                    </div>
+
+                    <!-- Row 4: Tax Rate -->
+                    <div class="result-row">
+                        <span class="label" data-km="អត្រាពន្ធ" data-en="Tax Rate">អត្រាពន្ធ</span>
+                        <span class="value fw-bold" id="scResTaxRate">10%</span>
+                    </div>
+
+                    <!-- Row 5: Tax Amount -->
+                    <div class="result-row row-tax">
+                        <span class="label" data-km="ប្រាក់ពន្ធ" data-en="Tax Amount">ប្រាក់ពន្ធ</span>
+                        <span class="value" id="scResTaxAmount">153,280 រៀល</span>
+                    </div>
+
+                    <div class="result-divider"></div>
+
+                    <!-- Row 6: 1st Payment (1/2) -->
+                    <div class="result-row">
+                        <span class="label" data-km="ប្រាក់បៀវត្សលើកទី១ ទទួលបាន(½)" data-en="1st Payment Received (½)">ប្រាក់បៀវត្សលើកទី១ ទទួលបាន(½)</span>
+                        <span class="value" id="scResFirstPayment">819,000 រៀល</span>
+                    </div>
+
+                    <!-- Row 7: 2nd Payment KHR (Pale Green Rounded Box) -->
+                    <div class="installment-pill-box">
+                        <span class="pill-label" data-km="ប្រាក់បៀវត្សលើកទី២ ទទួលបាន" data-en="2nd Payment Received">ប្រាក់បៀវត្សលើកទី២ ទទួលបាន</span>
+                        <span class="pill-value" id="scResSecondPaymentKHR">2,310,520 រៀល</span>
+                    </div>
+
+                    <!-- Row 8: 2nd Payment USD (Pale Green Rounded Box) -->
+                    <div class="installment-pill-box">
+                        <span class="pill-label" data-km="ប្រាក់បៀវត្សលើកទី២ ទទួលបាន" data-en="2nd Payment Received">ប្រាក់បៀវត្សលើកទី២ ទទួលបាន</span>
+                        <span class="pill-value" id="scResSecondPaymentUSD">573 ដុល្លារ</span>
+                    </div>
+
+                    <!-- Action Toolbar inside card footer -->
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pt-3 mt-2 border-top">
+                        <span class="small text-muted" id="scEffectiveRateSummary">អត្រាជាក់ស្តែង: 4.67%</span>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-success" onclick="openPrintSlip()" title="Print Slip">
+                                <i class="fa-solid fa-print me-1"></i> <span data-km="បោះពុម្ព" data-en="Print">បោះពុម្ព</span>
+                            </button>
+                            <button type="button" class="btn btn-outline-primary" onclick="exportToExcel()" title="Export Excel">
+                                <i class="fa-solid fa-file-excel me-1"></i> <span data-km="Excel" data-en="Excel">Excel</span>
+                            </button>
+                            <button type="button" class="btn btn-success" onclick="saveCalculationHistory()" title="Save Record">
+                                <i class="fa-solid fa-bookmark me-1"></i> <span data-km="រក្សាទុក" data-en="Save">រក្សាទុក</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. TAX ON SALARY CONDITIONS TABLE (Exact Screenshot Match) -->
+            <div class="card custom-app-card p-4 shadow-sm mb-4">
+                <h5 class="card-title-header mb-3" data-km="លក្ខខណ្ឌពន្ធលើប្រាក់បៀវត្ស" data-en="Tax on Salary Brackets">
+                    <i class="fa-solid fa-table-list text-success me-2"></i>លក្ខខណ្ឌពន្ធលើប្រាក់បៀវត្ស
+                </h5>
+
+                <div class="table-responsive rounded-3 overflow-hidden shadow-xs">
+                    <table class="table tax-bracket-table align-middle mb-0" id="referenceBracketTable">
+                        <thead>
+                            <tr>
+                                <th style="width: 70%;" data-km="ប្រាក់បៀវត្សជាប់ពន្ធប្រចាំខែ (រៀល)" data-en="Monthly Taxable Salary (KHR)">
+                                    ប្រាក់បៀវត្សជាប់ពន្ធប្រចាំខែ (រៀល)
+                                </th>
+                                <th class="text-end" style="width: 30%;" data-km="អត្រាពន្ធ (%)" data-en="Tax Rate (%)">
+                                    អត្រាពន្ធ (%)
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (brackets != null && brackets.Any())
+                            {
+                                foreach (var b in brackets.OrderBy(x => x.MinSalary))
+                                {
+                                    <tr data-tier="@b.TierNumber" class="@(b.TierNumber == 3 ? "row-highest-tier" : (b.TierNumber < 3 ? "row-applicable" : ""))">
+                                        <td>
+                                            <span class="range-text-km" data-km="@b.RangeKhmer" data-en="@b.RangeEnglish">@b.RangeKhmer</span>
+                                            <span class="tier-badge-placeholder">
+                                                @if (b.TierNumber == 3)
+                                                {
+                                                    <span class="badge bg-success ms-1"><i class="fa-solid fa-check"></i> 10%</span>
+                                                }
+                                            </span>
+                                        </td>
+                                        <td class="text-end fw-bold">
+                                            @b.RatePercent%
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr data-tier="1" class="row-applicable">
+                                    <td>0 – 1,500,000 <span class="tier-badge-placeholder"></span></td>
+                                    <td class="text-end fw-bold">0%</td>
+                                </tr>
+                                <tr data-tier="2" class="row-applicable">
+                                    <td>1,500,001 – 2,000,000 <span class="tier-badge-placeholder"></span></td>
+                                    <td class="text-end fw-bold">5%</td>
+                                </tr>
+                                <tr data-tier="3" class="row-highest-tier">
+                                    <td>2,000,001 – 8,500,000 <span class="tier-badge-placeholder"><span class="badge bg-success ms-1">10%</span></span></td>
+                                    <td class="text-end fw-bold">10%</td>
+                                </tr>
+                                <tr data-tier="4">
+                                    <td>8,500,001 – 12,500,000 <span class="tier-badge-placeholder"></span></td>
+                                    <td class="text-end fw-bold">15%</td>
+                                </tr>
+                                <tr data-tier="5">
+                                    <td>លើសពី 12,500,000 <span class="tier-badge-placeholder"></span></td>
+                                    <td class="text-end fw-bold">20%</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                @* <div class="form-text text-muted mt-2 small">
+                    <i class="fa-solid fa-circle-info text-success me-1"></i>
+                    <span data-km="ពន្ធត្រូវបានគណនាតាមកម្រិតជណ្តើរកើនឡើង (Progressive Rates) មិនមែនយកអត្រាខ្ពស់បំផុតគុណលើប្រាក់បៀវត្សទាំងមូលនោះឡើយ។" data-en="Taxes are calculated progressively slice by slice across each bracket tier, not applied wholly at the highest rate.">
+                        ពន្ធត្រូវបានគណនាតាមកម្រិតជណ្តើរកើនឡើង (Progressive Rates) មិនមែនយកអត្រាខ្ពស់បំផុតគុណលើប្រាក់បៀវត្សទាំងមូលនោះឡើយ។
+                    </span>
+                </div> *@
+            </div>
+
+        </div>
+
+        <!-- RIGHT COLUMN: Progressive Breakdown Table & Additional KPI Cards -->
+        <div class="col-lg-6 col-md-10">
+            
+            <!-- RESULTS CONTAINER (KPIs and Progressive Slices) -->
+            <div id="resultsCardSection">
+                
+                <!-- Action Bar Header -->
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 bg-white p-3 rounded-4 shadow-xs border">
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-success-subtle text-success p-2 rounded-circle">
+                            <i class="fa-solid fa-chart-pie fs-6"></i>
+                        </span>
+                        <h5 class="fw-bold text-success-dark mb-0" data-km="សង្ខេបលទ្ធផល និង ការបំបែកកម្រិតពន្ធ" data-en="Summary & Progressive Breakdown">
+                            សង្ខេបលទ្ធផល និង ការបំបែកកម្រិតពន្ធ
+                        </h5>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" onclick="openPrintSlip()">
+                            <i class="fa-solid fa-print me-1"></i> <span data-km="បោះពុម្ព" data-en="Print">បោះពុម្ព</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="openPrintSlip()">
+                            <i class="fa-solid fa-file-pdf me-1"></i> <span data-km="PDF" data-en="PDF">PDF</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="exportToExcel()">
+                            <i class="fa-solid fa-file-excel me-1"></i> <span data-km="Excel" data-en="Excel">Excel</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-success rounded-pill px-3" onclick="saveCalculationHistory()">
+                            <i class="fa-solid fa-bookmark me-1"></i> <span data-km="រក្សាទុក" data-en="Save">រក្សាទុក</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Key Metric / KPI Cards -->
+                <div class="row g-3 mb-4">
+                    
+                    <!-- 1. Total Gross Salary -->
+                    <div class="col-sm-6">
+                        <div class="metric-kpi-card kpi-gross">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="small fw-semibold text-muted" data-km="ប្រាក់បៀវត្សសរុប (Gross)" data-en="Gross Salary">ប្រាក់បៀវត្សសរុប (Gross)</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+                            </div>
+                            <div class="kpi-value-primary" id="resGrossKHR">3,282,800 ៛</div>
+                            <div class="kpi-value-secondary" id="resGrossUSD">$813.78</div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Taxable Salary Base -->
+                    <div class="col-sm-6">
+                        <div class="metric-kpi-card kpi-taxable">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="small fw-semibold text-muted" data-km="ប្រាក់បៀវត្សជាប់ពន្ធ (Taxable Base)" data-en="Taxable Salary">ប្រាក់បៀវត្សជាប់ពន្ធ (Taxable)</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                            </div>
+                            <div class="kpi-value-primary" id="resTaxableKHR">3,282,800 ៛</div>
+                            <div class="kpi-value-secondary" id="resTaxableUSD">$813.78</div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Monthly Tax (Highlights Red) -->
+                    <div class="col-sm-6">
+                        <div class="metric-kpi-card kpi-tax border-danger-subtle bg-danger-subtle-20">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="small fw-bold text-danger" data-km="ពន្ធលើប្រាក់បៀវត្សប្រចាំខែ (Tax)" data-en="Monthly Tax Amount">ពន្ធលើប្រាក់បៀវត្ស (Tax)</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                            </div>
+                            <div class="kpi-value-primary text-danger" id="resTaxKHR">153,280 ៛</div>
+                            <div class="kpi-value-secondary text-danger fw-bold" id="resTaxUSD">$38.00</div>
+                        </div>
+                    </div>
+
+                    <!-- 4. Net Salary (Highlights Green) -->
+                    <div class="col-sm-6">
+                        <div class="metric-kpi-card kpi-net border-success-subtle bg-success-subtle-20">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="small fw-bold text-success" data-km="ប្រាក់បៀវត្សសុទ្ធទទួលបាន (Net)" data-en="Net Salary After Tax">ប្រាក់បៀវត្សសុទ្ធ (Net)</span>
+                                <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+                            </div>
+                            <div class="kpi-value-primary text-success" id="resNetKHR">3,129,520 ៛</div>
+                            <div class="kpi-value-secondary text-success fw-bold" id="resNetUSD">$775.79</div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Effective Tax Rate -->
+                    <div class="col-12">
+                        <div class="metric-kpi-card kpi-rate">
+                            <div class="d-flex align-items-center justify-content-between mb-1">
+                                <span class="small fw-semibold text-muted" data-km="អត្រាពន្ធជាក់ស្តែង (Effective Tax Rate)" data-en="Effective Tax Rate">អត្រាពន្ធជាក់ស្តែង (Effective Tax Rate)</span>
+                                <span class="fw-bold text-dark fs-5" id="resEffectiveRate">4.67%</span>
+                            </div>
+                            <div class="progress" style="height: 8px;">
+                                <div id="resRateProgressBar" class="progress-bar bg-warning" role="progressbar" style="width: 18.68%;" aria-valuenow="4.67" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Progressive Bracket Breakdown Table (Transparency) -->
+                <div class="card custom-app-card p-4 shadow-sm mb-4">
+                    <h6 class="fw-bold text-success-dark mb-3" data-km="ការគណនាបំបែកតាមកម្រិតពន្ធនីមួយៗ (Progressive Breakdown)" data-en="Progressive Bracket Calculation Breakdown">
+                        <i class="fa-solid fa-layer-group text-success me-2"></i>ការគណនាបំបែកតាមកម្រិតពន្ធនីមួយៗ
+                    </h6>
+
+                    <div class="table-responsive rounded-3 overflow-hidden border">
+                        <table class="table table-hover table-sm align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 28%;" data-km="កម្រិតពន្ធ" data-en="Tier / Range">កម្រិតពន្ធ</th>
+                                    <th class="text-center" style="width: 14%;" data-km="អត្រា" data-en="Rate">អត្រា</th>
+                                    <th class="text-end" style="width: 25%;" data-km="ជាប់ពន្ធ" data-en="Taxable in Tier">ជាប់ពន្ធ</th>
+                                    <th class="text-end" style="width: 23%;" data-km="ពន្ធត្រូវបង់" data-en="Tax in Tier">ពន្ធត្រូវបង់</th>
+                                    <th class="text-center" style="width: 10%;" data-km="ស្ថានភាព" data-en="Status">ស្ថានភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="progressiveBreakdownTbody">
+                                <tr class="table-light">
+                                    <td><span class="badge bg-dark rounded-pill me-1">T1</span> 0 – 1,500,000</td>
+                                    <td class="text-center"><span class="badge bg-primary-subtle text-primary fw-bold">0%</span></td>
+                                    <td class="text-end font-monospace">1,500,000 ៛</td>
+                                    <td class="text-end font-monospace text-danger fw-bold">0 ៛</td>
+                                    <td class="text-center"><span class="badge bg-success-subtle text-success border border-success-subtle"><i class="fa-solid fa-check me-1"></i>ចូល</span></td>
+                                </tr>
+                                <tr class="table-light">
+                                    <td><span class="badge bg-dark rounded-pill me-1">T2</span> 1,500,001 – 2,000,000</td>
+                                    <td class="text-center"><span class="badge bg-primary-subtle text-primary fw-bold">5%</span></td>
+                                    <td class="text-end font-monospace">500,000 ៛</td>
+                                    <td class="text-end font-monospace text-danger fw-bold">25,000 ៛</td>
+                                    <td class="text-center"><span class="badge bg-success-subtle text-success border border-success-subtle"><i class="fa-solid fa-check me-1"></i>ចូល</span></td>
+                                </tr>
+                                <tr class="table-success fw-bold">
+                                    <td><span class="badge bg-dark rounded-pill me-1">T3</span> 2,000,001 – 8,500,000</td>
+                                    <td class="text-center"><span class="badge bg-primary-subtle text-primary fw-bold">10%</span></td>
+                                    <td class="text-end font-monospace">1,282,800 ៛</td>
+                                    <td class="text-end font-monospace text-danger fw-bold">128,280 ៛</td>
+                                    <td class="text-center"><span class="badge bg-success"><i class="fa-solid fa-star me-1"></i>ខ្ពស់បំផុត</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-dark rounded-pill me-1">T4</span> 8,500,001 – 12,500,000</td>
+                                    <td class="text-center"><span class="badge bg-primary-subtle text-primary fw-bold">15%</span></td>
+                                    <td class="text-end font-monospace">0 ៛</td>
+                                    <td class="text-end font-monospace text-danger fw-bold">0 ៛</td>
+                                    <td class="text-center"><span class="badge bg-secondary-subtle text-muted">មិនទាន់ដល់</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="badge bg-dark rounded-pill me-1">T5</span> លើសពី 12,500,000</td>
+                                    <td class="text-center"><span class="badge bg-primary-subtle text-primary fw-bold">20%</span></td>
+                                    <td class="text-end font-monospace">0 ៛</td>
+                                    <td class="text-end font-monospace text-danger fw-bold">0 ៛</td>
+                                    <td class="text-center"><span class="badge bg-secondary-subtle text-muted">មិនទាន់ដល់</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

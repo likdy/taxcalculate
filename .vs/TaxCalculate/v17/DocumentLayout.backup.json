@@ -1,0 +1,153 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\NssfProjects\\TaxCalculate\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|d:\\nssfprojects\\taxcalculate\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|d:\\nssfprojects\\taxcalculate\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|d:\\nssfprojects\\taxcalculate\\wwwroot\\js\\fivepercent.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|solutionrelative:wwwroot\\js\\fivepercent.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|d:\\nssfprojects\\taxcalculate\\views\\home\\fivepercent.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|solutionrelative:views\\home\\fivepercent.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|d:\\nssfprojects\\taxcalculate\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|solutionrelative:views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|d:\\nssfprojects\\taxcalculate\\services\\taxcalculationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8364EFC1-A19C-71DC-F193-5CB887EA40F0}|TaxCalculate.csproj|solutionrelative:services\\taxcalculationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3db98ce8-14f0-4b05-9b6a-b9dbe8fa94ab}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{2d4d7b63-2712-49a6-a309-3ff689de5696}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\NssfProjects\\TaxCalculate\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\NssfProjects\\TaxCalculate\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAALEAAAAAAAAAAAAAAM0AAADhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-16T03:22:18.356Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "fivePercent.js",
+              "DocumentMoniker": "D:\\NssfProjects\\TaxCalculate\\wwwroot\\js\\fivePercent.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\fivePercent.js",
+              "ToolTip": "D:\\NssfProjects\\TaxCalculate\\wwwroot\\js\\fivePercent.js",
+              "RelativeToolTip": "wwwroot\\js\\fivePercent.js",
+              "ViewState": "AgIAABoAAAAAAAAAAAAmwBAAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-11-16T03:18:51.772Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FivePercent.cshtml",
+              "DocumentMoniker": "D:\\NssfProjects\\TaxCalculate\\Views\\Home\\FivePercent.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\FivePercent.cshtml",
+              "ToolTip": "D:\\NssfProjects\\TaxCalculate\\Views\\Home\\FivePercent.cshtml",
+              "RelativeToolTip": "Views\\Home\\FivePercent.cshtml",
+              "ViewState": "AgIAAFwBAAAAAAAAAAAAALoAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-16T03:17:22.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "D:\\NssfProjects\\TaxCalculate\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Privacy.cshtml",
+              "ToolTip": "D:\\NssfProjects\\TaxCalculate\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-16T03:17:19.831Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\NssfProjects\\TaxCalculate\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\NssfProjects\\TaxCalculate\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAKoBAAAAAAAAAAAAALUBAABeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-16T02:52:22.149Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TaxCalculationService.cs",
+              "DocumentMoniker": "D:\\NssfProjects\\TaxCalculate\\Services\\TaxCalculationService.cs",
+              "RelativeDocumentMoniker": "Services\\TaxCalculationService.cs",
+              "ToolTip": "D:\\NssfProjects\\TaxCalculate\\Services\\TaxCalculationService.cs",
+              "RelativeToolTip": "Services\\TaxCalculationService.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAAIwAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-16T02:37:45.313Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

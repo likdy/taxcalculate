@@ -1,0 +1,14 @@
+D:\NssfProjects\TaxCalculate\bin\Debug\net9.0-windows\TaxCalculate.exe
+D:\NssfProjects\TaxCalculate\bin\Debug\net9.0-windows\TaxCalculate.deps.json
+D:\NssfProjects\TaxCalculate\bin\Debug\net9.0-windows\TaxCalculate.runtimeconfig.json
+D:\NssfProjects\TaxCalculate\bin\Debug\net9.0-windows\TaxCalculate.dll
+D:\NssfProjects\TaxCalculate\bin\Debug\net9.0-windows\TaxCalculate.pdb
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.GeneratedMSBuildEditorConfig.editorconfig
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.AssemblyInfoInputs.cache
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.AssemblyInfo.cs
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.csproj.CoreCompileInputs.cache
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.dll
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\refint\TaxCalculate.dll
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.pdb
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\TaxCalculate.genruntimeconfig.cache
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0-windows\ref\TaxCalculate.dll

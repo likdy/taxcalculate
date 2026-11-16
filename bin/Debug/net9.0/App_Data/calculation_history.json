@@ -1,0 +1,21 @@
+[
+  {
+    "Id": 1,
+    "ReferenceNumber": "TAX-20261116-1014",
+    "EmployeeName": "General Employee",
+    "InputCurrency": "KHR",
+    "InputBasicSalary": 1638000,
+    "InputAdditionalBenefits": 1644800,
+    "ExchangeRate": 4034,
+    "DependentsCount": 0,
+    "GrossSalaryKHR": 3282800,
+    "TaxableSalaryKHR": 3282800,
+    "MonthlyTaxKHR": 153280,
+    "MonthlyTaxUSD": 38.00,
+    "NetSalaryKHR": 3129520,
+    "NetSalaryUSD": 775.79,
+    "EffectiveTaxRate": 4.67,
+    "CalculationDate": "2026-11-16T09:24:43.1519043+07:00",
+    "Notes": null
+  }
+]

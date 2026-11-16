@@ -1,93 +1,92 @@
-# TaxCalculate
+# Cambodia Monthly Tax on Salary Calculator (Windows Forms Edition)
+### កម្មវិធីគណនាពន្ធលើប្រាក់បៀវត្សកម្ពុជា (Windows Forms C# .NET 9.0)
 
+A professional **Windows Forms Desktop Application** built with **C# and .NET 9.0**, designed following official **General Department of Taxation (GDT)** and **Ministry of Economy and Finance (MEF)** regulations of the Kingdom of Cambodia.
 
+---
 
-## Getting started
+## 1. Application Features
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+- **Font & Typography**:
+  - Default Khmer Font: **Khmer OS Battambang** (with fallback to *Battambang*, *Khmer OS Siemreap*, or *Noto Sans Khmer*).
+  - Title Font: **Khmer OS Muol Light** / **Khmer OS Battambang (Bold)**.
+  - Generous vertical line heights (38px row heights) preventing subscript (`ជើងអក្សរ`) and vowel (`ស្រៈ`) clipping.
+- **Responsive Multi-Screen & Full-Screen Display**:
+  - Automatically launches in **Maximized Full Screen** (`FormWindowState.Maximized`).
+  - True 2-Column x 2-Row `TableLayoutPanel` grid structure ensuring **Zero Control Overlap** on any display resolution.
+  - High-DPI Per-Monitor V2 scaling (`SetHighDpiMode`).
+  - Auto-scrolling viewport with automatic fill columns for both tables.
+- **Pixel-Perfect Reference Design**:
+  - Forest Green & White theme matching the official mobile/desktop tax calculator screenshot.
+  - Header Banner: `គណនាពន្ធលើប្រាក់បៀវត្ស` (Cambodia Monthly Tax on Salary).
+  - Bilingual interface toggle: **Khmer (ភាសាខ្មែរ)** & **English (EN)**.
+  - Currency toggle: **Cambodian Riel (៛ KHR)** & **US Dollar ($ USD)** with customizable exchange rate (default: `4,034 KHR/USD`).
+- **Main Salary Input Panel**:
+  - Basic Monthly Salary (`ប្រាក់បៀវត្សមូលដ្ឋាន *`)
+  - Overtime / Additional Benefits (`ប្រាក់ម៉ោងបន្ថែម (ជម្រើស)`)
+  - Exchange Rate (`អត្រាប្តូរប្រាក់(រៀល/ដុល្លារ) *`)
+  - Dependents Count (`ចំនួនបន្ទុកកូន ឬ សហព័ទ្ធ` - 150,000 KHR each)
+  - Action Buttons:
+    - **គណនា (Calculate)** in forest green
+    - **លុប (Reset)** in crimson red
+- **Result Panel (`លទ្ធផលគណនាពន្ធបៀវត្ស`)**:
+  - Forest Green Header Banner
+  - Basic Salary (`ប្រាក់បៀវត្សមូលដ្ឋាន`) $\rightarrow$ `1,638,000 រៀល`
+  - Overtime / Benefits (`ប្រាក់ម៉ោងបន្ថែម`) $\rightarrow$ `1,644,800 រៀល`
+  - Total Monthly Salary Received (`ប្រាក់បៀវត្សប្រចាំខែទទួលបាន`) $\rightarrow$ `3,282,800 រៀល` (Bold Green)
+  - Tax Rate Reached (`អត្រាពន្ធ`) $\rightarrow$ `10%`
+  - Tax Amount (`ប្រាក់ពន្ធ`) $\rightarrow$ `153,280 រៀល` (Bold Red)
+  - 1st Installment Received (`ប្រាក់បៀវត្សលើកទី១ ទទួលបាន(½)`) $\rightarrow$ `819,000 រៀល`
+  - 2nd Installment Received (`ប្រាក់បៀវត្សលើកទី២ ទទួលបាន`) $\rightarrow$ `2,310,520 រៀល` (Soft Green Rounded Box)
+  - 2nd Installment USD (`ប្រាក់បៀវត្សលើកទី២ ទទួលបាន`) $\rightarrow$ `573 ដុល្លារ` (Soft Green Rounded Box)
+- **Tax Conditions Table (`លក្ខខណ្ឌពន្ធលើប្រាក់បៀវត្ស`)**:
+  - Shows all 5 official brackets with real-time active row highlighting.
+- **Reporting & Actions**:
+  - **Print Tax Slip** (`🖨️ បោះពុម្ពបង្កាន់ដៃពន្ធ`): Standard printable payslip dialog with employer & employee signature lines.
+  - **Export to Excel** (`📊 ទាញយកជា Excel (.csv)`): Exports detailed calculation results and progressive bracket slices.
+  - **Load Sample Case** (`📋 ផ្ទុកទិន្នន័យគំរូដូចរូបថត`): One-click prefill of the reference screenshot values.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+## 2. Cambodia Progressive Tax Brackets
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+| Tier | Monthly Taxable Salary (KHR) | Tax Rate (%) | Maximum Tax in Bracket (KHR) |
+|:---:|:---|:---:|:---:|
+| 1 | 0 – 1,500,000 | 0% | 0 ៛ |
+| 2 | 1,500,001 – 2,000,000 | 5% | 25,000 ៛ *(on 500,000 ៛)* |
+| 3 | 2,000,001 – 8,500,000 | 10% | 650,000 ៛ *(on 6,500,000 ៛)* |
+| 4 | 8,500,001 – 12,500,000 | 15% | 600,000 ៛ *(on 4,000,000 ៛)* |
+| 5 | Above 12,500,000 | 20% | 20% on portion exceeding 12,500,000 ៛ |
+
+---
+
+## 3. Project Structure
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/likdy2015/taxcalculate.git
-git branch -M main
-git push -uf origin main
+d:\NssfProjects\TaxCalculate\
+├── TaxCalculate.sln                    # Visual Studio 2022 Solution File
+├── TaxCalculate.csproj                 # C# Windows Forms Project (net9.0-windows)
+├── Program.cs                          # Application Entry Point & Startup Verification
+├── MainForm.cs                         # Complete Windows Forms UI & Interaction Logic
+├── Models/
+│   ├── TaxBracketConfig.cs             # Configurable tax bracket model
+│   ├── TaxBracketBreakdown.cs          # Slice breakdown model per progressive tier
+│   ├── TaxCalculationRequest.cs        # Input data model with validation
+│   └── TaxCalculationResult.cs         # Output data model with financial metrics
+├── Services/
+│   ├── ITaxCalculationService.cs       # Tax calculation interface
+│   └── TaxCalculationService.cs        # Progressive calculation engine using decimal math
+├── Tests/
+│   └── TaxCalculationServiceTests.cs   # 12 automated verification unit tests
+└── README.md                           # Documentation and manual
 ```
 
-## Integrate with your tools
+---
 
-* [Set up project integrations](https://gitlab.com/likdy2015/taxcalculate/-/settings/integrations)
+## 4. How to Open and Run in Visual Studio 2022
 
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+1. Open **Visual Studio 2022**.
+2. Click **Open a project or solution**.
+3. Select `TaxCalculate.sln` (or `TaxCalculate.csproj`) from `d:\NssfProjects\TaxCalculate`.
+4. Press **F5** (or **Ctrl + F5**) or click the green **Play** button.
+5. The desktop application will launch immediately!
