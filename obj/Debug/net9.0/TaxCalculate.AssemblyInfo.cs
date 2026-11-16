@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TaxCalculate")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d258f1e64ca18a16368dcdf52378de760d943869")]
 [assembly: System.Reflection.AssemblyProductAttribute("TaxCalculate")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TaxCalculate")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
