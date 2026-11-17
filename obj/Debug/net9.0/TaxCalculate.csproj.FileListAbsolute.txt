@@ -63,7 +63,7 @@ D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
 D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
 D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\scopedcss\bundle\TaxCalculate.styles.css
 D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\scopedcss\projectbundle\TaxCalculate.bundle.scp.css
-D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\compressed\ya8sslig5t-{0}-qo61nc91cg-qo61nc91cg.gz
+D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\compressed\ya8sslig5t-{0}-b3x9skl2fc-b3x9skl2fc.gz
 D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\compressed\chyyzrvps0-{0}-61n19gt1b8-61n19gt1b8.gz
 D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\compressed\p1h8d6aw6u-{0}-wvgwgmqqv8-wvgwgmqqv8.gz
 D:\NssfProjects\TaxCalculate\obj\Debug\net9.0\compressed\nsvs2m8oz4-{0}-rj6cr0j487-rj6cr0j487.gz

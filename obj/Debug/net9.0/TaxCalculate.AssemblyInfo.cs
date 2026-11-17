@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TaxCalculate")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68886e91b023e00bcaafa97ef7a2e40805a17b83")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+526f29408f6117869eea46c1c15d5c5c9b9db8d8")]
 [assembly: System.Reflection.AssemblyProductAttribute("TaxCalculate")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TaxCalculate")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -32,7 +32,9 @@ html, body {
     background-color: #f1f5f2;
     -webkit-font-smoothing: antialiased;
 }
-
+.border-radius-cus{
+    border-radius:20px !important;
+}
 input, button, select, textarea, .form-control, .btn, .card, table, .modal, .dropdown-menu {
     font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
 }
