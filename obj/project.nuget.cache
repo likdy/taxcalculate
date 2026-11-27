@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "u/A3JgaofEU=",
+  "dgSpecHash": "WwRCrq7c5fA=",
   "success": true,
   "projectFilePath": "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj",
   "expectedPackageFiles": [
@@ -58,11 +58,17 @@
     "C:\\Users\\IT-Likdy\\.nuget\\packages\\system.text.encodings.web\\6.0.0\\system.text.encodings.web.6.0.0.nupkg.sha512",
     "C:\\Users\\IT-Likdy\\.nuget\\packages\\system.text.json\\4.7.2\\system.text.json.4.7.2.nupkg.sha512",
     "C:\\Users\\IT-Likdy\\.nuget\\packages\\system.threading.tasks.extensions\\4.5.4\\system.threading.tasks.extensions.4.5.4.nupkg.sha512",
-    "C:\\Users\\IT-Likdy\\.nuget\\packages\\system.windows.extensions\\6.0.0\\system.windows.extensions.6.0.0.nupkg.sha512",
-    "C:\\Users\\IT-Likdy\\.nuget\\packages\\microsoft.netcore.app.ref\\9.0.14\\microsoft.netcore.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\IT-Likdy\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\9.0.14\\microsoft.windowsdesktop.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\IT-Likdy\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\9.0.14\\microsoft.aspnetcore.app.ref.9.0.14.nupkg.sha512",
-    "C:\\Users\\IT-Likdy\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\9.0.14\\microsoft.netcore.app.host.win-x64.9.0.14.nupkg.sha512"
+    "C:\\Users\\IT-Likdy\\.nuget\\packages\\system.windows.extensions\\6.0.0\\system.windows.extensions.6.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: The download of 'https://api.nuget.org/v3-vulnerabilities/2026.11.20.05.34.20/vulnerability.base.json' timed out because no data was received for 60000ms.",
+      "projectPath": "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj",
+      "warningLevel": 1,
+      "filePath": "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

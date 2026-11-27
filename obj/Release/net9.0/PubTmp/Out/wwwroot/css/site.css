@@ -1,0 +1,657 @@
+/* ===================================================================
+   Cambodia Monthly Tax on Salary Calculator - Professional Theme
+   Inspired by official Cambodian GDT / Mobile Tax Calculator Design
+   =================================================================== */
+
+/* Declare local Khmer OS Battambang fallback */
+@font-face {
+    font-family: 'Khmer OS Battambang';
+    src: local('Khmer OS Battambang'), local('Battambang');
+}
+
+:root {
+    --brand-font-khmer: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', 'Segoe UI', sans-serif;
+    --brand-primary: #1e7e34;
+    --brand-primary-dark: #145a24;
+    --brand-primary-light: #28a745;
+    --brand-soft-green: #eaf6ea;
+    --brand-input-bg: #dcf0dc;
+    --brand-input-border: #b7e0b7;
+    --brand-accent-red: #d32f2f;
+    --brand-accent-gold: #f59e0b;
+    --brand-dark-text: #1a2e1c;
+    --brand-card-bg: #f7faf7;
+    --card-shadow: 0 10px 25px -5px rgba(24, 76, 32, 0.08), 0 8px 10px -6px rgba(24, 76, 32, 0.04);
+    --card-hover-shadow: 0 20px 30px -10px rgba(24, 76, 32, 0.15);
+}
+
+/* Typography & General - Default Font: Khmer OS Battambang */
+html, body {
+    font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    color: #2b3b2c;
+    background-color: #f1f5f2;
+    -webkit-font-smoothing: antialiased;
+}
+.border-radius-cus{
+    border-radius:20px !important;
+}
+input, button, select, textarea, .form-control, .btn, .card, table, .modal, .dropdown-menu {
+    font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+}
+
+.font-khmer {
+    font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', sans-serif !important;
+}
+
+.fs-xs {
+    font-size: 0.78rem;
+}
+
+.text-success-dark {
+    color: var(--brand-primary-dark) !important;
+}
+
+.bg-light-soft {
+    background-color: #f3f7f4;
+}
+
+/* App Header (Screenshot inspiration) */
+.app-top-header {
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 60%, #388e3c 100%);
+    box-shadow: 0 4px 14px rgba(27, 94, 32, 0.25);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.brand-logo-circle {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    backdrop-filter: blur(4px);
+}
+
+.brand-group:hover .brand-logo-circle {
+    transform: rotate(15deg);
+    transition: transform 0.3s ease;
+}
+
+.btn-header-nav {
+    color: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn-header-nav:hover,
+.btn-header-nav.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+}
+
+/* Language Switcher */
+.bg-white-20 {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.lang-btn {
+    border: none;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    transition: all 0.2s;
+}
+
+.lang-btn.active {
+    background: #ffffff;
+    color: var(--brand-primary-dark);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+/* Cards (inspired by screenshot) */
+.custom-app-card {
+    background: var(--brand-card-bg);
+    border: 1px solid #dbe7db;
+    border-radius: 22px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-title-header {
+    font-weight: 700;
+    color: var(--brand-dark-text);
+    font-size: 1.15rem;
+    margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   Pill Capsule Input Styles (Matches User Image Reference 100%)
+   ========================================================================== */
+.pill-form-group {
+    margin-bottom: 1.15rem;
+}
+
+.pill-input-label {
+    display: flex;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1e3a24;
+    margin-bottom: 0.35rem;
+    padding-left: 0.95rem; /* Soft indent aligned with pill curve */
+    letter-spacing: 0.01em;
+}
+
+.pill-input-container {
+    background-color: #ffffff;
+    border: 1.5px solid #d4dfec;
+    border-radius: 50px; /* Exact pill shape from reference image */
+    padding: 0.55rem 1.25rem 0.55rem 1.45rem;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 2px 6px rgba(100, 116, 139, 0.06);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    cursor: text;
+}
+
+.pill-input-container:hover {
+    border-color: #b5c7db;
+    box-shadow: 0 3px 10px rgba(100, 116, 139, 0.1);
+}
+
+.pill-input-container:focus-within {
+    border-color: #198754;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.pill-input-control {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0;
+    width: 100%;
+    flex-grow: 1;
+    font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', 'Segoe UI', sans-serif !important;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.pill-input-control::placeholder {
+    color: #8b9baa !important; /* Exact color of placeholder 'ស្វែងរកតាមចំណងជើង' in reference image */
+    font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', sans-serif !important;
+    font-weight: 500;
+    opacity: 1;
+}
+
+.pill-input-suffix-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.pill-unit-tag {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1b5e20;
+    background-color: #e8f5e9;
+    padding: 0.22rem 0.75rem;
+    border-radius: 50px;
+    border: 1px solid #c8e6c9;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+.pill-input-container:focus-within .pill-unit-tag {
+    background-color: #1b5e20;
+    color: #ffffff;
+    border-color: #1b5e20;
+}
+
+.pill-icon-slot {
+    font-size: 1.15rem;
+    color: #2b3e55; /* Sleek navy/slate color matching the icon in reference image */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.pill-input-container:focus-within .pill-icon-slot {
+    color: #198754;
+    transform: scale(1.12);
+}
+
+/* Remove default number spin arrows for clean UI */
+.pill-input-container input::-webkit-outer-spin-button,
+.pill-input-container input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.pill-input-container input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Legacy support for salary-input-container */
+.salary-input-container {
+    background-color: #ffffff;
+    border: 1.5px solid #d4dfec;
+    border-radius: 50px;
+    padding: 0.55rem 1.25rem 0.55rem 1.45rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(100, 116, 139, 0.06);
+}
+
+.salary-input-container:focus-within {
+    border-color: var(--brand-primary-dark);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.16);
+}
+
+.salary-input-container .input-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(27, 94, 32, 0.08);
+    color: var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.salary-input-container .input-content-box {
+    flex-grow: 1;
+}
+
+.salary-input-container label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2e5932;
+    margin-bottom: 0.1rem;
+    display: block;
+}
+
+.salary-input-container input,
+.salary-input-container select {
+    background: transparent;
+    border: none;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e293b;
+    width: 100%;
+    padding: 0;
+    box-shadow: none !important;
+}
+
+.salary-input-container input:focus,
+.salary-input-container select:focus {
+    outline: none;
+}
+
+.salary-input-container .unit-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #2e5932;
+    padding-left: 0.4rem;
+    user-select: none;
+}
+
+/* Currency Selector Buttons */
+.currency-btn-group .btn {
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.4rem 1rem;
+    transition: all 0.2s;
+}
+
+.currency-btn-group .btn.active {
+    background-color: var(--brand-primary);
+    color: #fff;
+    border-color: var(--brand-primary);
+    box-shadow: 0 4px 10px rgba(30, 126, 52, 0.25);
+}
+
+/* Action Buttons (Screenshot exact inspiration) */
+.btn-calc-action {
+    background-color: #1b5e20;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 14px;
+    padding: 0.85rem 1.5rem;
+    box-shadow: 0 6px 14px rgba(27, 94, 32, 0.3);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-calc-action:hover {
+    background-color: #144918;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(27, 94, 32, 0.4);
+}
+
+.btn-reset-action {
+    background-color: #c62828;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 14px;
+    padding: 0.85rem 1.5rem;
+    box-shadow: 0 6px 14px rgba(198, 40, 40, 0.3);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-reset-action:hover {
+    background-color: #a81c1c;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(198, 40, 40, 0.4);
+}
+
+/* Tax Bracket Table (Screenshot match) */
+.tax-bracket-table {
+    margin-bottom: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #cce2cc;
+}
+
+.tax-bracket-table thead th {
+    background-color: #1b5e20;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.85rem 1rem;
+    border: none;
+}
+
+.tax-bracket-table tbody td {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    border-top: 1px solid #e1eee1;
+    background-color: #ffffff;
+}
+
+.tax-bracket-table tbody tr:hover td {
+    background-color: #f0f7f0;
+}
+
+/* Highlight applicable row */
+.tax-bracket-table tbody tr.row-applicable td {
+    background-color: #e2f4e3 !important;
+    font-weight: 600;
+}
+
+.tax-bracket-table tbody tr.row-highest-tier td {
+    background-color: #c9eccb !important;
+    font-weight: 700;
+    color: #0e4e13;
+    border-left: 4px solid #1b5e20;
+}
+
+/* Specialized Result Card Matching Exact Reference Screenshot */
+.screenshot-result-card {
+    background: #ffffff;
+    border: 1.5px solid #c2e2c2;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px -5px rgba(27, 94, 32, 0.12);
+    margin-bottom: 1.5rem;
+}
+
+.screenshot-result-header {
+    background: linear-gradient(135deg, #1e7e34 0%, #2e7d32 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 0.9rem 1.25rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+}
+
+.screenshot-result-body {
+    padding: 1.25rem 1.4rem;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    font-size: 1.05rem;
+}
+
+.result-row .label {
+    color: #2b3b2c;
+    font-weight: 500;
+}
+
+.result-row .value {
+    font-weight: 600;
+    color: #172b19;
+    font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+.result-row.row-total-gross .label,
+.result-row.row-total-gross .value {
+    color: #1e7e34;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.result-row.row-tax .value {
+    color: #d32f2f;
+    font-weight: 700;
+    font-size: 1.15rem;
+}
+
+.result-divider {
+    border-top: 1px solid #e1eee1;
+    margin: 0.65rem 0;
+}
+
+.installment-pill-box {
+    background-color: #dcf0dc;
+    border: 1.5px solid #b7dfb7;
+    border-radius: 14px;
+    padding: 0.75rem 1.15rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.65rem;
+    transition: all 0.2s ease;
+}
+
+.installment-pill-box:hover {
+    background-color: #d1ebd1;
+    transform: translateY(-1px);
+}
+
+.installment-pill-box .pill-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #17381a;
+}
+
+.installment-pill-box .pill-value {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #145a24;
+    font-family: 'Kantumruy Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Metric / KPI Dashboard Cards */
+.metric-kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e3ede3;
+    padding: 1.15rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.25s ease;
+}
+
+.metric-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.metric-kpi-card .kpi-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.kpi-gross .kpi-icon {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.kpi-taxable .kpi-icon {
+    background: #e0f2fe;
+    color: #0284c7;
+}
+
+.kpi-tax .kpi-icon {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.kpi-net .kpi-icon {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.kpi-rate .kpi-icon {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.kpi-value-primary {
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #172b19;
+}
+
+.kpi-value-secondary {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Printable Official Slip Styling */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #printableTaxSlipArea,
+    #printableTaxSlipArea *,
+    #printableFivePercentArea,
+    #printableFivePercentArea * {
+        visibility: visible;
+    }
+
+    #printableTaxSlipArea,
+    #printableFivePercentArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        padding: 20px;
+    }
+
+    .modal-header,
+    .modal-footer,
+    .app-top-header,
+    .app-footer,
+    .btn {
+        display: none !important;
+    }
+}
+
+.month-basic-input,
+.month-ot-input {
+    border-radius: 50px;
+    border: 1.5px solid #d4dfec;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.month-basic-input:focus,
+.month-ot-input:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.16);
+    background-color: #ffffff;
+}
+
+.official-tax-slip {
+    border: 2px solid #1b5e20;
+    padding: 24px;
+    border-radius: 12px;
+    background: #ffffff;
+    font-family: 'Khmer OS Battambang', 'Battambang', 'Kantumruy Pro', sans-serif !important;
+}
+
+.slip-emblem {
+    width: 60px;
+    height: 60px;
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
