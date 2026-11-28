@@ -153,15 +153,27 @@ async function calculateFivePercent() {
     };
 
     try {
-        const response = await fetch('/Home/CalculateFivePercent', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
+        let calculated = false;
+        try {
+            const response = await fetch('/Home/CalculateFivePercent', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
 
-        const res = await response.json();
-        if (res.success && res.data) {
-            renderFivePercentResult(res.data);
+            if (response.ok) {
+                const res = await response.json();
+                if (res.success && res.data) {
+                    renderFivePercentResult(res.data);
+                    calculated = true;
+                }
+            }
+        } catch (fetchErr) {
+            // static hosting fallback
+        }
+
+        if (!calculated) {
+            calculateFivePercentLocally(payload);
         }
     } catch (err) {
         console.warn('Fallback to client calculation:', err);

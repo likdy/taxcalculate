@@ -171,7 +171,7 @@ function setCurrency(curr) {
     }
 }
 
-// Core Tax Calculation via Ajax
+// Core Tax Calculation via Ajax with Seamless Client-side Fallback
 async function calculateTax() {
     const basicSalary = parseFloat(document.getElementById('inputBasicSalary').value) || 0;
     const additionalBenefits = parseFloat(document.getElementById('inputAdditionalBenefits').value) || 0;
@@ -196,41 +196,227 @@ async function calculateTax() {
     };
 
     const calcBtn = document.getElementById('btnCalculate');
-    const originalBtnHtml = calcBtn.innerHTML;
-    calcBtn.disabled = true;
-    calcBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i> ${translations[currentLanguage].calculateBtn}...`;
+    let originalBtnHtml = '';
+    if (calcBtn) {
+        originalBtnHtml = calcBtn.innerHTML;
+        calcBtn.disabled = true;
+        calcBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin me-1"></i> ${translations[currentLanguage].calculateBtn}...`;
+    }
 
     try {
-        const response = await fetch('/Home/Calculate', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(payload)
-        });
+        let resultData = null;
+        try {
+            const response = await fetch('/Home/Calculate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
 
-        const result = await response.json();
-        if (result.success && result.data) {
-            latestCalculationResult = result.data;
-            renderCalculationResult(result.data);
-
-            // Smooth scroll down to results on mobile devices
-            if (window.innerWidth < 768) {
-                const resultsCard = document.getElementById('resultsCardSection');
-                if (resultsCard) {
-                    resultsCard.scrollIntoView({ behavior: 'smooth' });
+            if (response.ok) {
+                const res = await response.json();
+                if (res.success && res.data) {
+                    resultData = res.data;
                 }
             }
-        } else {
-            showToast(result.message || translations[currentLanguage].errorCalculating, 'danger');
+        } catch (fetchErr) {
+            // Static hosting fallback (e.g. Cloudflare Pages)
+            console.info("Using client-side calculation engine for static deployment:", fetchErr);
+        }
+
+        // If backend didn't respond or running on static hosting, calculate locally
+        if (!resultData) {
+            resultData = calculateTaxLocally(payload);
+        }
+
+        latestCalculationResult = resultData;
+        renderCalculationResult(resultData);
+
+        // Smooth scroll down to results on mobile devices
+        if (window.innerWidth < 768) {
+            const resultsCard = document.getElementById('resultsCardSection');
+            if (resultsCard) {
+                resultsCard.scrollIntoView({ behavior: 'smooth' });
+            }
         }
     } catch (err) {
         console.error("Tax calculation error:", err);
         showToast(translations[currentLanguage].errorCalculating, 'danger');
     } finally {
-        calcBtn.disabled = false;
-        calcBtn.innerHTML = originalBtnHtml;
+        if (calcBtn) {
+            calcBtn.disabled = false;
+            calcBtn.innerHTML = originalBtnHtml;
+        }
     }
+}
+
+// Pure Client-side Progressive Cambodia Tax Engine (Runs offline & on static hosting like Cloudflare Pages)
+function calculateTaxLocally(payload) {
+    const basicSalaryInput = Math.max(0, payload.basicSalary || 0);
+    const additionalBenefitsInput = Math.max(0, payload.additionalBenefits || 0);
+    const exchangeRate = payload.exchangeRate > 0 ? payload.exchangeRate : 4034;
+    const dependentsCount = Math.max(0, Math.min(20, payload.dependentsCount || 0));
+    const customDeductionInput = Math.max(0, payload.customDeduction || 0);
+    const currency = payload.currency === 'USD' ? 'USD' : 'KHR';
+    const defaultDependentReliefKHR = 150000;
+
+    let basicSalaryKHR, basicSalaryUSD;
+    let additionalBenefitsKHR, additionalBenefitsUSD;
+    let customDeductionKHR, customDeductionUSD;
+
+    if (currency === 'USD') {
+        basicSalaryUSD = basicSalaryInput;
+        basicSalaryKHR = Math.round(basicSalaryUSD * exchangeRate);
+
+        additionalBenefitsUSD = additionalBenefitsInput;
+        additionalBenefitsKHR = Math.round(additionalBenefitsUSD * exchangeRate);
+
+        customDeductionUSD = customDeductionInput;
+        customDeductionKHR = Math.round(customDeductionUSD * exchangeRate);
+    } else {
+        basicSalaryKHR = Math.round(basicSalaryInput);
+        basicSalaryUSD = exchangeRate > 0 ? parseFloat((basicSalaryKHR / exchangeRate).toFixed(2)) : 0;
+
+        additionalBenefitsKHR = Math.round(additionalBenefitsInput);
+        additionalBenefitsUSD = exchangeRate > 0 ? parseFloat((additionalBenefitsKHR / exchangeRate).toFixed(2)) : 0;
+
+        customDeductionKHR = Math.round(customDeductionInput);
+        customDeductionUSD = exchangeRate > 0 ? parseFloat((customDeductionKHR / exchangeRate).toFixed(2)) : 0;
+    }
+
+    const grossSalaryKHR = basicSalaryKHR + additionalBenefitsKHR;
+    const grossSalaryUSD = exchangeRate > 0 ? parseFloat((grossSalaryKHR / exchangeRate).toFixed(2)) : 0;
+
+    const dependentReliefKHR = dependentsCount * defaultDependentReliefKHR;
+    const dependentReliefUSD = exchangeRate > 0 ? parseFloat((dependentReliefKHR / exchangeRate).toFixed(2)) : 0;
+
+    const totalDeductionsKHR = dependentReliefKHR + customDeductionKHR;
+    const totalDeductionsUSD = exchangeRate > 0 ? parseFloat((totalDeductionsKHR / exchangeRate).toFixed(2)) : 0;
+
+    const taxableSalaryKHR = Math.max(0, grossSalaryKHR - totalDeductionsKHR);
+    const taxableSalaryUSD = exchangeRate > 0 ? parseFloat((taxableSalaryKHR / exchangeRate).toFixed(2)) : 0;
+
+    const brackets = [
+        { tierNumber: 1, minSalary: 0, maxSalary: 1500000, ratePercent: 0, rangeKhmer: "0 – 1,500,000", rangeEnglish: "0 – 1,500,000" },
+        { tierNumber: 2, minSalary: 1500000, maxSalary: 2000000, ratePercent: 5, rangeKhmer: "1,500,001 – 2,000,000", rangeEnglish: "1,500,001 – 2,000,000" },
+        { tierNumber: 3, minSalary: 2000000, maxSalary: 8500000, ratePercent: 10, rangeKhmer: "2,000,001 – 8,500,000", rangeEnglish: "2,000,001 – 8,500,000" },
+        { tierNumber: 4, minSalary: 8500000, maxSalary: 12500000, ratePercent: 15, rangeKhmer: "8,500,001 – 12,500,000", rangeEnglish: "8,500,001 – 12,500,000" },
+        { tierNumber: 5, minSalary: 12500000, maxSalary: null, ratePercent: 20, rangeKhmer: "លើសពី 12,500,000", rangeEnglish: "Above 12,500,000" }
+    ];
+
+    let totalTaxKHR = 0;
+    let highestTierNumber = 1;
+    const breakdowns = [];
+
+    brackets.forEach(bracket => {
+        const lowerBound = bracket.minSalary;
+        const upperBound = bracket.maxSalary;
+        const rateFraction = bracket.ratePercent / 100;
+
+        let taxableInBracketKHR = 0;
+        if (taxableSalaryKHR > lowerBound) {
+            if (upperBound !== null && upperBound !== undefined) {
+                taxableInBracketKHR = Math.min(taxableSalaryKHR, upperBound) - lowerBound;
+            } else {
+                taxableInBracketKHR = taxableSalaryKHR - lowerBound;
+            }
+        }
+        taxableInBracketKHR = Math.max(0, taxableInBracketKHR);
+        const taxInBracketKHR = Math.round(taxableInBracketKHR * rateFraction);
+        totalTaxKHR += taxInBracketKHR;
+
+        const isApplicable = taxableSalaryKHR > lowerBound || (lowerBound === 0 && taxableSalaryKHR === 0);
+        if (isApplicable) {
+            highestTierNumber = bracket.tierNumber;
+        }
+
+        const taxableInBracketUSD = exchangeRate > 0 ? parseFloat((taxableInBracketKHR / exchangeRate).toFixed(2)) : 0;
+        const taxInBracketUSD = exchangeRate > 0 ? parseFloat((taxInBracketKHR / exchangeRate).toFixed(2)) : 0;
+
+        breakdowns.push({
+            tierNumber: bracket.tierNumber,
+            rangeDisplayKhmer: bracket.rangeKhmer,
+            rangeDisplayEnglish: bracket.rangeEnglish,
+            ratePercent: bracket.ratePercent,
+            minSalary: bracket.minSalary,
+            maxSalary: bracket.maxSalary,
+            taxableAmountInBracketKHR: taxableInBracketKHR,
+            taxableAmountInBracketUSD: taxableInBracketUSD,
+            taxAmountInBracketKHR: taxInBracketKHR,
+            taxAmountInBracketUSD: taxInBracketUSD,
+            isApplicable: isApplicable,
+            isCurrentHighestTier: false
+        });
+    });
+
+    const highestTierBreakdown = breakdowns.find(b => b.tierNumber === highestTierNumber) || breakdowns[0];
+    if (highestTierBreakdown) {
+        highestTierBreakdown.isCurrentHighestTier = true;
+    }
+
+    const totalTaxUSD = exchangeRate > 0 ? parseFloat((totalTaxKHR / exchangeRate).toFixed(2)) : 0;
+    const netSalaryKHR = Math.max(0, grossSalaryKHR - totalTaxKHR);
+    const netSalaryUSD = exchangeRate > 0 ? parseFloat((netSalaryKHR / exchangeRate).toFixed(2)) : 0;
+    const effectiveTaxRate = grossSalaryKHR > 0 ? parseFloat(((totalTaxKHR / grossSalaryKHR) * 100).toFixed(2)) : 0;
+
+    const firstPaymentKHR = Math.round(basicSalaryKHR / 2);
+    const firstPaymentUSD = exchangeRate > 0 ? parseFloat((firstPaymentKHR / exchangeRate).toFixed(2)) : 0;
+    const secondPaymentKHR = Math.max(0, netSalaryKHR - firstPaymentKHR);
+    const secondPaymentUSD = exchangeRate > 0 ? parseFloat((secondPaymentKHR / exchangeRate).toFixed(2)) : 0;
+    const secondPaymentUSDWhole = exchangeRate > 0 ? Math.round(secondPaymentKHR / exchangeRate) : 0;
+    const topTaxRatePercent = highestTierBreakdown ? highestTierBreakdown.ratePercent : 0;
+
+    const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const referenceNumber = `TAX-${dateStr}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    return {
+        referenceNumber: referenceNumber,
+        calculationDate: new Date().toISOString(),
+        employeeName: payload.employeeName || 'General Employee',
+        inputCurrency: currency,
+        exchangeRate: exchangeRate,
+        inputBasicSalary: basicSalaryInput,
+        inputAdditionalBenefits: additionalBenefitsInput,
+        dependentsCount: dependentsCount,
+        dependentReliefPerPersonKHR: defaultDependentReliefKHR,
+        inputCustomDeduction: customDeductionInput,
+
+        basicSalaryKHR: basicSalaryKHR,
+        basicSalaryUSD: basicSalaryUSD,
+        additionalBenefitsKHR: additionalBenefitsKHR,
+        additionalBenefitsUSD: additionalBenefitsUSD,
+        grossSalaryKHR: grossSalaryKHR,
+        grossSalaryUSD: grossSalaryUSD,
+
+        dependentReliefKHR: dependentReliefKHR,
+        dependentReliefUSD: dependentReliefUSD,
+        customDeductionKHR: customDeductionKHR,
+        customDeductionUSD: customDeductionUSD,
+        totalDeductionsKHR: totalDeductionsKHR,
+        totalDeductionsUSD: totalDeductionsUSD,
+
+        taxableSalaryKHR: taxableSalaryKHR,
+        taxableSalaryUSD: taxableSalaryUSD,
+
+        monthlyTaxKHR: totalTaxKHR,
+        monthlyTaxUSD: totalTaxUSD,
+        netSalaryKHR: netSalaryKHR,
+        netSalaryUSD: netSalaryUSD,
+        effectiveTaxRate: effectiveTaxRate,
+        topTaxRatePercent: topTaxRatePercent,
+
+        firstPaymentKHR: firstPaymentKHR,
+        firstPaymentUSD: firstPaymentUSD,
+        secondPaymentKHR: secondPaymentKHR,
+        secondPaymentUSD: secondPaymentUSD,
+        secondPaymentUSDWhole: secondPaymentUSDWhole,
+
+        bracketBreakdowns: breakdowns,
+        notes: payload.notes || '',
+        highestTierNameKhmer: highestTierBreakdown ? highestTierBreakdown.rangeDisplayKhmer : '',
+        highestTierNameEnglish: highestTierBreakdown ? highestTierBreakdown.rangeDisplayEnglish : ''
+    };
 }
 
 // Render Results on UI
@@ -400,7 +586,7 @@ function resetForm() {
     document.getElementById('inputBasicSalary').focus();
 }
 
-// Save Current Calculation to Database History
+// Save Current Calculation to Database or LocalStorage History
 async function saveCalculationHistory() {
     if (!latestCalculationResult) {
         showToast(currentLanguage === 'km' ? 'សូមគណនាពន្ធជាមុនសិន!' : 'Please calculate tax first!', 'warning');
@@ -418,6 +604,7 @@ async function saveCalculationHistory() {
         notes: latestCalculationResult.notes
     };
 
+    let savedBackend = false;
     try {
         const response = await fetch('/Home/SaveHistory', {
             method: 'POST',
@@ -425,21 +612,49 @@ async function saveCalculationHistory() {
             body: JSON.stringify(payload)
         });
 
-        const res = await response.json();
-        if (res.success) {
-            showToast(`${translations[currentLanguage].historySavedSuccess} (Ref: ${res.referenceNumber})`, 'success');
-        } else {
-            showToast(res.message || 'Error saving history', 'danger');
+        if (response.ok) {
+            const res = await response.json();
+            if (res.success) {
+                savedBackend = true;
+                showToast(`${translations[currentLanguage].historySavedSuccess} (Ref: ${res.referenceNumber})`, 'success');
+            }
         }
-    } catch (err) {
-        console.error("Save history error:", err);
-        showToast('Error saving history.', 'danger');
+    } catch (e) {
+        // Fallback to client-side localStorage
+    }
+
+    if (!savedBackend) {
+        try {
+            const historyList = JSON.parse(localStorage.getItem('cambodia_tax_history') || '[]');
+            const historyItem = {
+                id: Date.now(),
+                referenceNumber: latestCalculationResult.referenceNumber,
+                calculationDate: latestCalculationResult.calculationDate || new Date().toISOString(),
+                employeeName: latestCalculationResult.employeeName,
+                inputCurrency: latestCalculationResult.inputCurrency,
+                inputBasicSalary: latestCalculationResult.inputBasicSalary,
+                inputAdditionalBenefits: latestCalculationResult.inputAdditionalBenefits,
+                exchangeRate: latestCalculationResult.exchangeRate,
+                dependentsCount: latestCalculationResult.dependentsCount,
+                grossSalaryKHR: latestCalculationResult.grossSalaryKHR,
+                monthlyTaxKHR: latestCalculationResult.monthlyTaxKHR,
+                monthlyTaxUSD: latestCalculationResult.monthlyTaxUSD
+            };
+            historyList.unshift(historyItem);
+            // keep up to 100 entries
+            if (historyList.length > 100) historyList.pop();
+            localStorage.setItem('cambodia_tax_history', JSON.stringify(historyList));
+            showToast(`${translations[currentLanguage].historySavedSuccess} (Ref: ${historyItem.referenceNumber})`, 'success');
+        } catch (storageErr) {
+            console.error("Local storage error:", storageErr);
+            showToast('Error saving history locally.', 'danger');
+        }
     }
 }
 
 // Load History Records into History Modal
 async function loadCalculationHistory() {
-    const search = document.getElementById('historySearchInput')?.value || '';
+    const search = (document.getElementById('historySearchInput')?.value || '').toLowerCase().trim();
     const fromDate = document.getElementById('historyFromDate')?.value || '';
 
     const tbody = document.getElementById('historyTableBody');
@@ -447,42 +662,69 @@ async function loadCalculationHistory() {
 
     tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted"><i class="fa-solid fa-spinner fa-spin me-2"></i> កំពុងផ្ទុកទិន្នន័យ...</td></tr>`;
 
+    let historyRecords = null;
+
     try {
         let url = `/Home/GetHistory?search=${encodeURIComponent(search)}`;
         if (fromDate) url += `&fromDate=${encodeURIComponent(fromDate)}`;
 
         const response = await fetch(url);
-        const res = await response.json();
-
-        if (res.success && res.data && res.data.length > 0) {
-            tbody.innerHTML = '';
-            res.data.forEach(item => {
-                const dateStr = new Date(item.calculationDate).toLocaleString('km-KH', { dateStyle: 'short', timeStyle: 'short' });
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td class="small text-muted">${dateStr}</td>
-                    <td><span class="badge bg-secondary-subtle text-dark border font-monospace">${item.referenceNumber}</span></td>
-                    <td class="fw-bold">${item.employeeName || 'General Employee'}</td>
-                    <td class="font-monospace">${formatNumberKHR(item.grossSalaryKHR)} ៛</td>
-                    <td class="font-monospace text-danger fw-bold">${formatNumberKHR(item.monthlyTaxKHR)} ៛</td>
-                    <td class="font-monospace text-danger small">$${formatNumberUSD(item.monthlyTaxUSD)}</td>
-                    <td class="text-center">
-                        <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="viewHistoryItem(${JSON.stringify(item).replace(/"/g, '&quot;')})" title="View Details">
-                            <i class="fa-solid fa-eye"></i>
-                        </button>
-                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteHistoryItem(${item.id})" title="Delete">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        } else {
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted"><i class="fa-solid fa-inbox fs-4 d-block mb-2"></i> មិនមានទិន្នន័យប្រវត្តិគណនាទេ (No history found)</td></tr>`;
+        if (response.ok) {
+            const res = await response.json();
+            if (res.success && Array.isArray(res.data)) {
+                historyRecords = res.data;
+            }
         }
     } catch (err) {
-        console.error("Load history error:", err);
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center text-danger py-4">បរាជ័យក្នុងការទាញយកទិន្នន័យ (Failed to load history)</td></tr>`;
+        // Fallback to client-side localStorage
+    }
+
+    if (historyRecords === null) {
+        try {
+            let localList = JSON.parse(localStorage.getItem('cambodia_tax_history') || '[]');
+            if (search) {
+                localList = localList.filter(item => 
+                    (item.employeeName && item.employeeName.toLowerCase().includes(search)) ||
+                    (item.referenceNumber && item.referenceNumber.toLowerCase().includes(search))
+                );
+            }
+            if (fromDate) {
+                localList = localList.filter(item => {
+                    const d = item.calculationDate ? item.calculationDate.slice(0, 10) : '';
+                    return d >= fromDate;
+                });
+            }
+            historyRecords = localList;
+        } catch (e) {
+            historyRecords = [];
+        }
+    }
+
+    if (historyRecords && historyRecords.length > 0) {
+        tbody.innerHTML = '';
+        historyRecords.forEach(item => {
+            const dateStr = new Date(item.calculationDate).toLocaleString('km-KH', { dateStyle: 'short', timeStyle: 'short' });
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="small text-muted">${dateStr}</td>
+                <td><span class="badge bg-secondary-subtle text-dark border font-monospace">${item.referenceNumber}</span></td>
+                <td class="fw-bold">${item.employeeName || 'General Employee'}</td>
+                <td class="font-monospace">${formatNumberKHR(item.grossSalaryKHR)} ៛</td>
+                <td class="font-monospace text-danger fw-bold">${formatNumberKHR(item.monthlyTaxKHR)} ៛</td>
+                <td class="font-monospace text-danger small">$${formatNumberUSD(item.monthlyTaxUSD)}</td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="viewHistoryItem(${JSON.stringify(item).replace(/"/g, '&quot;')})" title="View Details">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteHistoryItem(${item.id})" title="Delete">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    } else {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted"><i class="fa-solid fa-inbox fs-4 d-block mb-2"></i> មិនមានទិន្នន័យប្រវត្តិគណនាទេ (No history found)</td></tr>`;
     }
 }
 
@@ -502,19 +744,27 @@ function resetHistoryFilters() {
 async function deleteHistoryItem(id) {
     if (!confirm(translations[currentLanguage].deleteConfirm)) return;
 
+    let deletedBackend = false;
     try {
         const response = await fetch(`/Home/DeleteHistory?id=${id}`, { method: 'POST' });
-        const res = await response.json();
-        if (res.success) {
-            showToast('កំណត់ត្រាត្រូវបានលុប (Deleted)', 'success');
-            loadCalculationHistory();
-        } else {
-            showToast('បរាជ័យក្នុងការលុបកំណត់ត្រា', 'danger');
+        if (response.ok) {
+            const res = await response.json();
+            if (res.success) {
+                deletedBackend = true;
+            }
         }
     } catch (err) {
-        console.error("Delete error:", err);
-        showToast('Error deleting record', 'danger');
+        // local storage fallback
     }
+
+    try {
+        let localList = JSON.parse(localStorage.getItem('cambodia_tax_history') || '[]');
+        localList = localList.filter(item => item.id != id);
+        localStorage.setItem('cambodia_tax_history', JSON.stringify(localList));
+    } catch (e) {}
+
+    showToast('កំណត់ត្រាត្រូវបានលុប (Deleted)', 'success');
+    loadCalculationHistory();
 }
 
 // Populate and launch history item view
@@ -748,6 +998,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Set default currency
     setCurrency('KHR');
+
+    // Check if loaded from a Test Case in test-cases.html
+    const testCaseRaw = localStorage.getItem("load_test_case");
+    if (testCaseRaw) {
+        localStorage.removeItem("load_test_case");
+        try {
+            const tc = JSON.parse(testCaseRaw);
+            if (tc.currency) setCurrency(tc.currency);
+            if (document.getElementById('inputBasicSalary')) document.getElementById('inputBasicSalary').value = tc.basicSalary !== undefined ? tc.basicSalary : 0;
+            if (document.getElementById('inputAdditionalBenefits')) document.getElementById('inputAdditionalBenefits').value = tc.additionalBenefits !== undefined ? tc.additionalBenefits : 0;
+            if (document.getElementById('inputExchangeRate')) document.getElementById('inputExchangeRate').value = tc.exchangeRate || 4034;
+            if (document.getElementById('inputDependents')) document.getElementById('inputDependents').value = tc.dependentsCount || 0;
+            if (document.getElementById('inputCustomDeduction')) document.getElementById('inputCustomDeduction').value = tc.customDeduction || 0;
+        } catch (e) {}
+    }
 
     // Auto calculate on 'Enter' key in numeric inputs
     ['inputBasicSalary', 'inputAdditionalBenefits', 'inputExchangeRate'].forEach(id => {

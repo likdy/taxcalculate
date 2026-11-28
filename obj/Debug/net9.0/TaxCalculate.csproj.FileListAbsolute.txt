@@ -1,6 +1,8 @@
 D:\NssfProjects\taxcalculate\bin\Debug\net9.0\appsettings.Development.json
 D:\NssfProjects\taxcalculate\bin\Debug\net9.0\appsettings.json
 D:\NssfProjects\taxcalculate\bin\Debug\net9.0\App_Data\calculation_history.json
+D:\NssfProjects\taxcalculate\bin\Debug\net9.0\package.json
+D:\NssfProjects\taxcalculate\bin\Debug\net9.0\wrangler.json
 D:\NssfProjects\taxcalculate\bin\Debug\net9.0\TaxCalculate.staticwebassets.runtime.json
 D:\NssfProjects\taxcalculate\bin\Debug\net9.0\TaxCalculate.staticwebassets.endpoints.json
 D:\NssfProjects\taxcalculate\bin\Debug\net9.0\TaxCalculate.exe
@@ -65,8 +67,10 @@ D:\NssfProjects\taxcalculate\obj\Debug\net9.0\scopedcss\bundle\TaxCalculate.styl
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\scopedcss\projectbundle\TaxCalculate.bundle.scp.css
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\ya8sslig5t-{0}-b3x9skl2fc-b3x9skl2fc.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\chyyzrvps0-{0}-61n19gt1b8-61n19gt1b8.gz
-D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\p1h8d6aw6u-{0}-wvgwgmqqv8-wvgwgmqqv8.gz
-D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\nsvs2m8oz4-{0}-rj6cr0j487-rj6cr0j487.gz
+D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\2qh6qpz5g5-{0}-6kvcedb239-6kvcedb239.gz
+D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\r6i1o23cfo-{0}-159leaok4p-159leaok4p.gz
+D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\p1h8d6aw6u-{0}-k2pdmlm2jp-k2pdmlm2jp.gz
+D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\nsvs2m8oz4-{0}-jb5hxaqskv-jb5hxaqskv.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\6jyw4c0p5b-{0}-bqjiyaj88i-bqjiyaj88i.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\wl42kqrux0-{0}-c2jlpeoesf-c2jlpeoesf.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\9171vzqmcb-{0}-erw9l3u2r3-erw9l3u2r3.gz
@@ -126,6 +130,7 @@ D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\hkln4747gm-{0}-2z0ns9nr
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\eut2e2i581-{0}-muycvpuwrr-muycvpuwrr.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\9z8egky3al-{0}-87fc7y1x7t-87fc7y1x7t.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\lo61boh4zr-{0}-mlv21k5csn-mlv21k5csn.gz
+D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\qjsztaivql-{0}-jtm3pljhdm-jtm3pljhdm.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\1hu8pdqpnt-{0}-feazona8wc-feazona8wc.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\compressed\y5lk21g1r5-{0}-feazona8wc-feazona8wc.gz
 D:\NssfProjects\taxcalculate\obj\Debug\net9.0\staticwebassets.build.json
