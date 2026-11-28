@@ -3,9 +3,10 @@
   "version": "1.0.0",
   "description": "Cambodia Progressive Monthly Tax on Salary Calculator",
   "scripts": {
-    "build": "echo 'Static assets ready for deployment'"
+    "build": "echo 'Static assets ready in wwwroot'",
+    "deploy": "wrangler deploy"
   },
-  "keywords": ["tax", "cambodia", "salary-calculator", "cloudflare-pages"],
-  "author": "",
-  "license": "MIT"
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
 }
