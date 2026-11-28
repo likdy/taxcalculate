@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj": {}
+    "D:\\NssfProjects\\taxcalculate\\TaxCalculate.csproj": {}
   },
   "projects": {
-    "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj": {
+    "D:\\NssfProjects\\taxcalculate\\TaxCalculate.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj",
+        "projectUniqueName": "D:\\NssfProjects\\taxcalculate\\TaxCalculate.csproj",
         "projectName": "TaxCalculate",
-        "projectPath": "D:\\NssfProjects\\TaxCalculate\\TaxCalculate.csproj",
+        "projectPath": "D:\\NssfProjects\\taxcalculate\\TaxCalculate.csproj",
         "packagesPath": "C:\\Users\\IT-Likdy\\.nuget\\packages\\",
-        "outputPath": "D:\\NssfProjects\\TaxCalculate\\obj\\",
+        "outputPath": "D:\\NssfProjects\\taxcalculate\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -44,7 +44,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "10.0.200"
       },
       "frameworks": {
         "net9.0": {
@@ -66,6 +66,24 @@
           ],
           "assetTargetFallback": true,
           "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[9.0.14, 9.0.14]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.win-x64",
+              "version": "[9.0.14, 9.0.14]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[9.0.14, 9.0.14]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[9.0.14, 9.0.14]"
+            }
+          ],
           "frameworkReferences": {
             "Microsoft.AspNetCore.App": {
               "privateAssets": "none"
@@ -74,7 +92,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.318/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
