@@ -1,0 +1,54 @@
+const fs = require('fs');
+const path = require('path');
+
+function copyDirSync(src, dest) {
+    if (!fs.existsSync(dest)) {
+        fs.mkdirSync(dest, { recursive: true });
+    }
+    const entries = fs.readdirSync(src, { withFileTypes: true });
+    for (const entry of entries) {
+        const srcPath = path.join(src, entry.name);
+        const destPath = path.join(dest, entry.name);
+        if (entry.isDirectory()) {
+            copyDirSync(srcPath, destPath);
+        } else {
+            fs.copyFileSync(srcPath, destPath);
+        }
+    }
+}
+
+const targetDirs = ['dist', 'public'];
+
+targetDirs.forEach(target => {
+    const outDir = path.join(__dirname, target);
+    if (!fs.existsSync(outDir)) {
+        fs.mkdirSync(outDir, { recursive: true });
+    }
+
+    // Copy html and config files
+    const filesToCopy = [
+        'index.html',
+        'five-percent.html',
+        'test-cases.html',
+        'favicon.ico',
+        '_headers',
+        '_redirects'
+    ];
+
+    filesToCopy.forEach(file => {
+        const srcFile = path.join(__dirname, file);
+        if (fs.existsSync(srcFile)) {
+            fs.copyFileSync(srcFile, path.join(outDir, file));
+        }
+    });
+
+    // Copy asset folders
+    ['css', 'js', 'images', 'lib'].forEach(folder => {
+        const srcFolder = path.join(__dirname, folder);
+        if (fs.existsSync(srcFolder)) {
+            copyDirSync(srcFolder, path.join(outDir, folder));
+        }
+    });
+
+    console.log(`Successfully built static output in /${target}`);
+});
