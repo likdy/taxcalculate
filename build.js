@@ -17,7 +17,14 @@ function copyDirSync(src, dest) {
     }
 }
 
-const targetDirs = ['dist', 'public'];
+function ensureDirAndCopyFile(srcFile, destDir, destFileName = 'index.html') {
+    if (!fs.existsSync(destDir)) {
+        fs.mkdirSync(destDir, { recursive: true });
+    }
+    fs.copyFileSync(srcFile, path.join(destDir, destFileName));
+}
+
+const targetDirs = ['dist', 'public', 'wwwroot'];
 
 targetDirs.forEach(target => {
     const outDir = path.join(__dirname, target);
@@ -30,6 +37,7 @@ targetDirs.forEach(target => {
         'index.html',
         'five-percent.html',
         'test-cases.html',
+        '404.html',
         'favicon.ico',
         '_headers',
         '_redirects'
@@ -50,5 +58,24 @@ targetDirs.forEach(target => {
         }
     });
 
-    console.log(`Successfully built static output in /${target}`);
+    // Create physical route directories for Clean URLs & MVC Routes
+    const indexFile = path.join(__dirname, 'index.html');
+    const fivePercentFile = path.join(__dirname, 'five-percent.html');
+    const testCasesFile = path.join(__dirname, 'test-cases.html');
+
+    // Five Percent routes
+    ensureDirAndCopyFile(fivePercentFile, path.join(outDir, 'five-percent'));
+    ensureDirAndCopyFile(fivePercentFile, path.join(outDir, 'FivePercent'));
+    ensureDirAndCopyFile(fivePercentFile, path.join(outDir, 'Home', 'FivePercent'));
+
+    // Test Cases routes
+    ensureDirAndCopyFile(testCasesFile, path.join(outDir, 'test-cases'));
+    ensureDirAndCopyFile(testCasesFile, path.join(outDir, 'TestCases'));
+    ensureDirAndCopyFile(testCasesFile, path.join(outDir, 'Home', 'TestCases'));
+
+    // Home / Index routes
+    ensureDirAndCopyFile(indexFile, path.join(outDir, 'Home'));
+    ensureDirAndCopyFile(indexFile, path.join(outDir, 'Home', 'Index'));
+
+    console.log(`Successfully generated static output & clean routes in /${target}`);
 });

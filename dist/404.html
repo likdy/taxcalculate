@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="utf-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ទំព័ររកមិនឃើញ | Page Not Found - 404</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/site.css" />
+    <script>
+        // Automatic intelligent redirect for MVC / Clean URLs on Cloudflare Pages
+        (function() {
+            var path = window.location.pathname.toLowerCase();
+            if (path.indexOf('fivepercent') !== -1 || path.indexOf('five-percent') !== -1) {
+                window.location.replace('/five-percent.html' + window.location.search + window.location.hash);
+            } else if (path.indexOf('testcase') !== -1 || path.indexOf('test-case') !== -1) {
+                window.location.replace('/test-cases.html' + window.location.search + window.location.hash);
+            } else if (path === '/home' || path === '/home/' || path === '/home/index' || path === '/index') {
+                window.location.replace('/' + window.location.search + window.location.hash);
+            }
+        })();
+    </script>
+</head>
+<body class="bg-light-soft d-flex align-items-center justify-content-center min-vh-100 p-3">
+    <div class="card shadow-sm border-0 rounded-4 text-center p-4 p-md-5" style="max-width: 550px;">
+        <div class="mb-3">
+            <span class="badge bg-danger-subtle text-danger rounded-pill px-3 py-2 fs-6">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i> កំហុស 404 (Page Not Found)
+            </span>
+        </div>
+        <h3 class="fw-bold text-success-dark mb-2">រកមិនឃើញទំព័រដែលលោកអ្នកចង់បាន</h3>
+        <p class="text-muted small mb-4">
+            ទំព័រនេះប្រហែលជាត្រូវបានផ្លាស់ប្តូរ ឬតំណភ្ជាប់មិនត្រឹមត្រូវ។ សូមជ្រើសរើសទំព័រដែលលោកអ្នកចង់ទៅខាងក្រោម៖
+        </p>
+
+        <div class="d-grid gap-2 mb-3">
+            <a href="/" class="btn btn-success rounded-pill py-2 fw-semibold">
+                <i class="fa-solid fa-calculator me-2"></i> ម៉ាស៊ីនគណនាពន្ធលើប្រាក់បៀវត្ស
+            </a>
+            <a href="/five-percent.html" class="btn btn-outline-success rounded-pill py-2 fw-semibold">
+                <i class="fa-solid fa-percent me-2"></i> ម៉ាស៊ីនគណនាប្រាក់ ៥ ភាគរយ
+            </a>
+            <a href="/test-cases.html" class="btn btn-outline-secondary rounded-pill py-2">
+                <i class="fa-solid fa-vial-circle-check me-2"></i> ករណីធ្វើតេស្តផ្ទៀងផ្ទាត់
+            </a>
+        </div>
+    </div>
+</body>
+</html>
